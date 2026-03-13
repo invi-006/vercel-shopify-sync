@@ -1,0 +1,24 @@
+{
+  "builds": [
+    {
+      "src": "api/*.py",
+      "use": "@vercel/python"
+    }
+  ],
+  "routes": [
+    {
+      "src": "/api/(.*)",
+      "dest": "/api/$1"
+    }
+  ],
+  "crons": [
+    {
+      "path": "/api/sync",
+      "schedule": "0 9 * * *"
+    },
+    {
+      "path": "/api/sync",
+      "schedule": "0 15 * * *"
+    }
+  ]
+}
